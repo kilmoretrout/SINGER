@@ -169,6 +169,8 @@ public:
     
     void create_node_set();
     
+    void reindex_nodes();
+    
     void write_nodes(string filename);
     
     void write_branches(string filename);

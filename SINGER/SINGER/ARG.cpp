@@ -968,6 +968,19 @@ void ARG::create_node_set() {
     assert(cut_node == nullptr or node_set.count(cut_node) > 0);
 }
 
+void ARG::reindex_nodes() {
+    node_set.clear();
+    create_node_set();
+    int index = 0;
+    for (Node_ptr n : node_set) {
+        if (n->time > 0) {
+            n->set_index(index);
+        }
+        index += 1;
+    }
+    node_set.clear();
+}
+
 void ARG::write_nodes(string filename) {
     node_set.clear();
     create_node_set();

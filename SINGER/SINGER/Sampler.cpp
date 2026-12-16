@@ -647,6 +647,7 @@ void Sampler::internal_sample(int num_iters, int spacing) {
             cout << "Number of trees: " << arg.recombinations.size() << endl;
             cout << "Number of flippings: " << arg.count_flipping() << endl;
         } else {
+            arg.reindex_nodes();
             sample_index += 1;
         }
     }
